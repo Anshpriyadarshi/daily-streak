@@ -2,7 +2,7 @@ name: Daily GitHub Streak
 
 on:
   schedule:
-    - cron: '37 3 * * *'
+    - cron: '30 7 * * *'
   workflow_dispatch:
 
 permissions:
