@@ -1,0 +1,28 @@
+name: Daily GitHub Streak
+
+on:
+  schedule:
+    - cron: '37 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily-commit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create daily commit
+        run: |
+          git config user.name "Anshpriyadarshi"
+          git config user.email "Ansh.priyadarshi.cg@gmail.com"
+
+          echo "Automated update: $(date -u)" >> activity.txt
+
+          git add activity.txt
+          git commit -m "Automated daily update"
+          git push
